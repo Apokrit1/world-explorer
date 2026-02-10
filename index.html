@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="description"
+        content="Learn English while exploring the world! 262 countries, 8 game types, 6 CEFR levels.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="World Explorer">
+    <title>World Explorer - English Learning Games</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.svg">
+    <!-- System font stack for offline support (no external dependencies) -->
+    <style>
+        @font-face {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 400 800;
+            font-display: swap;
+            src: local('Inter'), local('Inter-Regular'), local('-apple-system'), local('BlinkMacSystemFont');
+        }
+    </style>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader">
+            <div class="globe"></div>
+            <p>Loading World Data...</p>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <h1 class="logo">🌍 World Explorer</h1>
+                <span class="subtitle">English Learning Games</span>
+            </div>
+            <div class="header-right">
+                <div class="xp-display">
+                    <span class="xp-icon">⭐</span>
+                    <span id="total-xp" class="xp-value">0</span>
+                    <span class="xp-label">XP</span>
+                </div>
+                <div class="level-display">
+                    <span class="level-icon">🏆</span>
+                    <span id="user-level" class="level-value">1</span>
+                </div>
+                <div class="streak-display">
+                    <span class="streak-icon">🔥</span>
+                    <span id="streak-count" class="streak-value">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Level Selector -->
+        <nav class="level-nav">
+            <button class="level-btn active" data-level="A1">A1 Beginner</button>
+            <button class="level-btn" data-level="A2">A2 Elementary</button>
+            <button class="level-btn" data-level="B1">B1 Intermediate</button>
+            <button class="level-btn" data-level="B2">B2 Upper-Int</button>
+            <button class="level-btn" data-level="C1">C1 Advanced</button>
+            <button class="level-btn" data-level="C2">C2 Proficient</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Home Screen -->
+            <section id="home-screen" class="screen active">
+                <div class="welcome-banner">
+                    <h2>Welcome, Explorer!</h2>
+                    <p>Learn English while discovering the world. Choose a game below.</p>
+                    <div class="progress-overview">
+                        <div class="progress-stat">
+                            <span class="stat-number" id="countries-learned">0</span>
+                            <span class="stat-label">Countries Learned</span>
+                        </div>
+                        <div class="progress-stat">
+                            <span class="stat-number" id="games-played">0</span>
+                            <span class="stat-label">Games Played</span>
+                        </div>
+                        <div class="progress-stat">
+                            <span class="stat-number" id="accuracy-rate">0%</span>
+                            <span class="stat-label">Accuracy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Cards Grid -->
+                <div class="games-grid">
+                    <!-- Flag Quiz -->
+                    <div class="game-card" data-game="flag-quiz">
+                        <div class="game-icon">🏳️</div>
+                        <h3>Flag Quiz</h3>
+                        <p>Identify countries by their flags</p>
+                        <div class="game-meta">
+                            <span class="xp-reward">+10 XP</span>
+                            <span class="difficulty">All Levels</span>
+                        </div>
+                    </div>
+
+                    <!-- Capital Cities -->
+                    <div class="game-card" data-game="capital-quiz">
+                        <div class="game-icon">🏛️</div>
+                        <h3>Capital Cities</h3>
+                        <p>Match countries to their capitals</p>
+                        <div class="game-meta">
+                            <span class="xp-reward">+15 XP</span>
+                            <span class="difficulty">A1-B2</span>
+                        </div>
+                    </div>
+
+                    <!-- Map Quiz -->
+                    <div class="game-card" data-game="map-quiz">
+                        <div class="game-icon">🗺️</div>
+                        <h3>Map Explorer</h3>
+                        <p>Find countries on the map</p>
+                        <div class="game-meta">
+                            <span class="xp-reward">+20 XP</span>
+                            <span class="difficulty">All Levels</span>
+                        </div>
+                    </div>
+
+                    <!-- Higher or Lower -->
+                    <div class="game-card" data-game="higher-lower">
+                        <div class="game-icon">📊</div>
+                        <h3>Higher or Lower</h3>
+                        <p>Compare country populations</p>
+                        <div class="game-meta">
+                            <span class="xp-reward">+15 XP</span>
+                            <span class="difficulty">B1-C2</span>
+                        </div>
+                    </div>
+
+                    <!-- Vocabulary Builder -->
+                    <div class="game-card" data-game="vocab-builder">
+                        <div class="game-icon">📚</div>
+                        <h3>Vocabulary Builder</h3>
+                        <p>Learn country-related vocabulary</p>
+                        <div class="game-meta">
+                            <span class="xp-reward">+25 XP</span>
+                            <span class="difficulty">All Levels</span>
+                        </div>
+                    </div>
+
+                    <!-- Reading Comprehension -->
+                    <div class="game-card" data-game="reading">
+                        <div class="game-icon">📖</div>
+                        <h3>Reading Challenge</h3>
+                        <p>Read about countries and answer questions</p>
+                        <div class="game-meta">
+                            <span class="xp-reward">+30 XP</span>
+                            <span class="difficulty">B1-C2</span>
+                        </div>
+                    </div>
+
+                    <!-- Spelling Bee -->
+                    <div class="game-card" data-game="spelling">
+                        <div class="game-icon">✏️</div>
+                        <h3>Spelling Bee</h3>
+                        <p>Spell country and capital names</p>
+                        <div class="game-meta">
+                            <span class="xp-reward">+20 XP</span>
+                            <span class="difficulty">A2-B2</span>
+                        </div>
+                    </div>
+
+                    <!-- Sentence Builder -->
+                    <div class="game-card" data-game="sentence">
+                        <div class="game-icon">💬</div>
+                        <h3>Sentence Builder</h3>
+                        <p>Create sentences about countries</p>
+                        <div class="game-meta">
+                            <span class="xp-reward">+35 XP</span>
+                            <span class="difficulty">B1-C2</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Game Screen (Dynamically populated) -->
+            <section id="game-screen" class="screen">
+                <div class="game-header">
+                    <button id="back-btn" class="back-btn">← Back</button>
+                    <div class="game-info">
+                        <h2 id="game-title">Game Title</h2>
+                        <div class="game-stats">
+                            <span id="question-counter">1/10</span>
+                            <span id="current-score">Score: 0</span>
+                        </div>
+                    </div>
+                    <div class="timer-container">
+                        <div id="timer" class="timer">00:00</div>
+                    </div>
+                </div>
+
+                <!-- Game Content -->
+                <div id="game-content" class="game-content">
+                    <!-- Games inject their content here -->
+                </div>
+
+                <!-- Feedback Overlay -->
+                <div id="feedback-overlay" class="feedback-overlay hidden">
+                    <div class="feedback-content">
+                        <div id="feedback-icon" class="feedback-icon">✓</div>
+                        <p id="feedback-text">Correct!</p>
+                        <p id="feedback-detail" class="feedback-detail"></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Screen -->
+            <section id="results-screen" class="screen">
+                <div class="results-container">
+                    <h2>Game Complete!</h2>
+                    <div class="results-medal" id="results-medal">🥇</div>
+                    <div class="results-stats">
+                        <div class="result-stat">
+                            <span class="result-value" id="final-score">0</span>
+                            <span class="result-label">Score</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="result-value" id="correct-answers">0/10</span>
+                            <span class="result-label">Correct</span>
+                        </div>
+                        <div class="result-stat">
+                            <span class="result-value" id="xp-earned">+50 XP</span>
+                            <span class="result-label">XP Earned</span>
+                        </div>
+                    </div>
+                    <div class="results-actions">
+                        <button id="play-again-btn" class="btn btn-primary">Play Again</button>
+                        <button id="home-btn" class="btn btn-secondary">Home</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Achievement Toast -->
+        <div id="achievement-toast" class="achievement-toast hidden">
+            <span class="achievement-icon">🏅</span>
+            <div class="achievement-text">
+                <strong id="achievement-title">Achievement Unlocked!</strong>
+                <span id="achievement-desc">First correct answer!</span>
+            </div>
+        </div>
+
+        <!-- PWA Install Banner -->
+        <div id="install-banner" class="install-banner hidden">
+            <div class="install-content">
+                <span class="install-icon">📱</span>
+                <div class="install-text">
+                    <strong>Install World Explorer</strong>
+                    <span>Add to home screen for offline access!</span>
+                </div>
+            </div>
+            <div class="install-actions">
+                <button id="install-btn" class="btn btn-primary">Install</button>
+                <button id="install-dismiss" class="btn btn-secondary">Later</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // PWA Install Handling
+        let deferredPrompt;
+        const installBanner = document.getElementById('install-banner');
+        const installBtn = document.getElementById('install-btn');
+        const installDismiss = document.getElementById('install-dismiss');
+
+        // Capture the install prompt
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            // Show the install banner after a short delay
+            setTimeout(() => {
+                installBanner.classList.remove('hidden');
+            }, 3000);
+        });
+
+        // Handle install button click
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log('Install outcome:', outcome);
+                deferredPrompt = null;
+            }
+            installBanner.classList.add('hidden');
+        });
+
+        // Handle dismiss button
+        installDismiss.addEventListener('click', () => {
+            installBanner.classList.add('hidden');
+            // Don't show again for 24 hours
+            localStorage.setItem('installDismissed', Date.now());
+        });
+
+        // Check if already dismissed recently
+        const dismissed = localStorage.getItem('installDismissed');
+        if (dismissed && (Date.now() - parseInt(dismissed)) < 86400000) {
+            // Don't show if dismissed within last 24 hours
+            window.removeEventListener('beforeinstallprompt', () => { });
+        }
+
+        // Register Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js')
+                .then(reg => console.log('Service Worker registered'))
+                .catch(err => console.log('Service Worker registration failed:', err));
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+{
+    "name": "World Explorer - EFL Learning Games",
+    "short_name": "World Explorer",
+    "description": "Learn English while exploring the world! 262 countries, 8 game types, 6 CEFR levels.",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#0f0f1a",
+    "theme_color": "#6366f1",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "icons/icon-192.svg",
+            "sizes": "192x192",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "icons/icon-512.svg",
+            "sizes": "512x512",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ],
+    "categories": [
+        "education",
+        "games"
+    ],
+    "lang": "en",
+    "dir": "ltr"
+}
