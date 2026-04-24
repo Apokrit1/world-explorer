@@ -595,46 +595,82 @@ function renderQuestion() {
 }
 
 function renderMultipleChoice(container, question) {
-    let html = `<div class="question-container">`;
+    container.innerHTML = '';
+
+    const questionContainer = document.createElement('div');
+    questionContainer.className = 'question-container';
 
     if (question.image) {
-        html += `<img src="${question.image}" alt="Question image" class="question-image" onerror="this.style.display='none'">`;
+        const img = document.createElement('img');
+        img.src = question.image;
+        img.alt = 'Question image';
+        img.className = 'question-image';
+        img.onerror = function() { this.style.display = 'none'; };
+        questionContainer.appendChild(img);
     }
 
     if (question.passage) {
-        html += `<div class="reading-passage"><p>${question.passage}</p></div>`;
+        const passageDiv = document.createElement('div');
+        passageDiv.className = 'reading-passage';
+        const p = document.createElement('p');
+        p.textContent = question.passage;
+        passageDiv.appendChild(p);
+        questionContainer.appendChild(passageDiv);
     }
 
-    html += `<p class="question-text">${question.question}</p>`;
-    html += `<div class="answers-grid">`;
+    const questionText = document.createElement('p');
+    questionText.className = 'question-text';
+    questionText.textContent = question.question;
+    questionContainer.appendChild(questionText);
 
-    question.options.forEach((option, index) => {
-        html += `<button class="answer-btn" data-answer="${option}">${option}</button>`;
+    const answersGrid = document.createElement('div');
+    answersGrid.className = 'answers-grid';
+
+    question.options.forEach((option) => {
+        const btn = document.createElement('button');
+        btn.className = 'answer-btn';
+        btn.dataset.answer = option;
+        btn.textContent = option;
+        btn.addEventListener('click', () => handleAnswer(option, question));
+        answersGrid.appendChild(btn);
     });
 
-    html += `</div></div>`;
-    container.innerHTML = html;
-
-    // Add click handlers
-    container.querySelectorAll('.answer-btn').forEach(btn => {
-        btn.addEventListener('click', () => handleAnswer(btn.dataset.answer, question));
-    });
+    questionContainer.appendChild(answersGrid);
+    container.appendChild(questionContainer);
 }
 
 function renderSpelling(container, question) {
-    const html = `
-        <div class="spelling-container">
-            <p class="question-text">${question.question}</p>
-            <p class="spelling-hint">${question.hint}</p>
-            <input type="text" class="spelling-input" id="spelling-input" 
-                   placeholder="Type your answer..." autocomplete="off" autocapitalize="off">
-            <button class="btn btn-primary" id="submit-spelling">Submit</button>
-        </div>
-    `;
-    container.innerHTML = html;
+    container.innerHTML = '';
 
-    const input = document.getElementById('spelling-input');
-    const submitBtn = document.getElementById('submit-spelling');
+    const spellingContainer = document.createElement('div');
+    spellingContainer.className = 'spelling-container';
+
+    const questionText = document.createElement('p');
+    questionText.className = 'question-text';
+    questionText.textContent = question.question;
+    spellingContainer.appendChild(questionText);
+
+    const spellingHint = document.createElement('p');
+    spellingHint.className = 'spelling-hint';
+    spellingHint.textContent = question.hint;
+    spellingContainer.appendChild(spellingHint);
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'spelling-input';
+    input.id = 'spelling-input';
+    input.placeholder = 'Type your answer...';
+    input.autocomplete = 'off';
+    input.autocapitalize = 'off';
+    spellingContainer.appendChild(input);
+
+    const submitBtn = document.createElement('button');
+    submitBtn.className = 'btn btn-primary';
+    submitBtn.id = 'submit-spelling';
+    submitBtn.textContent = 'Submit';
+    spellingContainer.appendChild(submitBtn);
+
+    container.appendChild(spellingContainer);
 
     input.focus();
 
@@ -650,24 +686,42 @@ function renderSpelling(container, question) {
 }
 
 function renderSentenceBuilder(container, question) {
-    const html = `
-        <div class="sentence-builder">
-            <p class="question-text">${question.instruction}</p>
-            <div class="word-bank" id="word-bank">
-                ${question.words.map(w => `<span class="word-chip" data-word="${w}">${w}</span>`).join('')}
-            </div>
-            <div class="sentence-area" id="sentence-area"></div>
-            <button class="btn btn-primary" id="submit-sentence">Check Answer</button>
-        </div>
-    `;
-    container.innerHTML = html;
+    container.innerHTML = '';
 
-    const wordBank = document.getElementById('word-bank');
-    const sentenceArea = document.getElementById('sentence-area');
-    const submitBtn = document.getElementById('submit-sentence');
+    const builderContainer = document.createElement('div');
+    builderContainer.className = 'sentence-builder';
+
+    const questionText = document.createElement('p');
+    questionText.className = 'question-text';
+    questionText.textContent = question.instruction;
+    builderContainer.appendChild(questionText);
+
+    const wordBank = document.createElement('div');
+    wordBank.className = 'word-bank';
+    wordBank.id = 'word-bank';
+    builderContainer.appendChild(wordBank);
+
+    const sentenceArea = document.createElement('div');
+    sentenceArea.className = 'sentence-area';
+    sentenceArea.id = 'sentence-area';
+    builderContainer.appendChild(sentenceArea);
+
+    const submitBtn = document.createElement('button');
+    submitBtn.className = 'btn btn-primary';
+    submitBtn.id = 'submit-sentence';
+    submitBtn.textContent = 'Check Answer';
+    builderContainer.appendChild(submitBtn);
+
+    container.appendChild(builderContainer);
+
     let selectedWords = [];
 
-    wordBank.querySelectorAll('.word-chip').forEach(chip => {
+    question.words.forEach(w => {
+        const chip = document.createElement('span');
+        chip.className = 'word-chip';
+        chip.dataset.word = w;
+        chip.textContent = w;
+
         chip.addEventListener('click', () => {
             if (!chip.classList.contains('used')) {
                 chip.classList.add('used');
@@ -678,13 +732,15 @@ function renderSentenceBuilder(container, question) {
                 newChip.className = 'word-chip';
                 newChip.textContent = word;
                 newChip.addEventListener('click', () => {
-                    selectedWords = selectedWords.filter(w => w !== word);
+                    selectedWords = selectedWords.filter(wd => wd !== word);
                     chip.classList.remove('used');
                     newChip.remove();
                 });
                 sentenceArea.appendChild(newChip);
             }
         });
+
+        wordBank.appendChild(chip);
     });
 
     submitBtn.addEventListener('click', () => {
